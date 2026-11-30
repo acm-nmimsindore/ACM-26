@@ -16,7 +16,7 @@ The report's Section 3 labels July–September 2026 activities as upcoming even 
 
 ## Leadership and contact
 
-Review the leadership roster at the start of each academic year. Confirm names, roles, photos, and the public contact method with the chapter before publishing changes. Replace `[Add chapter email before publishing]` in `team.html` with a verified public email before deploying.
+Review the leadership roster at the start of each academic year. Confirm names, roles, photos, and the public contact method with the chapter before publishing changes. The current public chapter email is `acmnmimsindorechapter@gmail.com` in `team.html`; reconfirm it before changing the contact details.
 
 ## Maintenance rhythm
 
