@@ -1,0 +1,87 @@
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 3000;
+  top: 0.75rem;
+  left: 0.75rem;
+  transform: translateY(-160%);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  background: var(--navy-deep);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+#main-content {
+  scroll-margin-top: 5rem;
+}
+
+.section-intro {
+  max-width: 720px;
+  margin: -1.5rem auto 2.5rem;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.75;
+}
+
+.resource-card a,
+.event-reference-link {
+  color: var(--navy);
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.events-feature-copy .event-reference-link {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 0.12em;
+}
+
+.resource-card a:hover,
+.event-reference-link:hover {
+  color: var(--accent-dark);
+}
+
+.events-feature-copy .event-reference-link:hover {
+  color: #f0cf9e;
+}
+
+.team-contact {
+  max-width: 760px;
+  margin: 4rem auto 0;
+}
+
+.contact-placeholder {
+  color: var(--text-muted);
+  border-bottom: 1px dashed currentColor;
+}
+
+.photo-item {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  text-align: left;
+}
+
+.photo-item:focus-visible {
+  position: relative;
+  z-index: 2;
+  outline-offset: 4px;
+}
+
+@media (max-width: 576px) {
+  .section-intro {
+    margin-top: -0.75rem;
+  }
+}

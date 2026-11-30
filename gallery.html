@@ -2,22 +2,34 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Gallery – ACM NMIMS Indore</title>
     <meta name="description" content="ACM NMIMS Indore Chapter Moments – High-resolution media archive from hackathons, workshops, and student community events." />
     <meta name="robots" content="index, follow" />
     <meta property="og:title" content="Gallery – ACM NMIMS Indore" />
     <meta property="og:description" content="Moments and milestones from ACM NMIMS Indore." />
     <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.ico" />
+    <link rel="canonical" href="https://nmimsindore.acm.org/gallery.html" />
+    <meta property="og:url" content="https://nmimsindore.acm.org/gallery.html" />
+    <meta property="og:image" content="https://nmimsindore.acm.org/assets/home-photo-2.jpg" />
+    <meta property="og:image:alt" content="Students at an ACM NMIMS Indore chapter event" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gallery – ACM NMIMS Indore" />
+    <meta name="twitter:description" content="Photos and event highlights from the ACM NMIMS Indore community." />
+    <meta name="twitter:image" content="https://nmimsindore.acm.org/assets/home-photo-2.jpg" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="alternate icon" type="image/x-icon" href="assets/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/site-enhancements.css">
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <!-- Navigation -->
-    <nav class="navbar" id="mainNavbar">
+    <nav class="navbar" id="mainNavbar" aria-label="Primary">
       <div class="container">
         <a class="navbar-brand" href="index.html" data-testid="link-brand">
           <img class="brand-logo" src="assets/acm-chapter-logo.png" alt="ACM NMIMS Indore Student Chapter logo" />
@@ -28,6 +40,7 @@
           type="button"
           aria-label="Toggle navigation"
           aria-expanded="false"
+          aria-controls="navbarNav"
           id="navbarToggle"
           data-testid="button-toggle-navigation"
         >
@@ -49,7 +62,7 @@
               <a class="nav-link" href="team.html" data-testid="link-nav-team">Team</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link active" href="gallery.html" data-testid="link-nav-gallery">Gallery</a>
+              <a class="nav-link active" href="gallery.html" data-testid="link-nav-gallery" aria-current="page">Gallery</a>
             </li>
             <li class="nav-item nav-login">
               <a
@@ -69,7 +82,7 @@
     </nav>
 
     <!-- Main Content -->
-    <main>
+    <main id="main-content">
       <header class="gallery-header">
         <div class="section-label">Media / Chapter moments</div>
         <h1>
@@ -149,7 +162,7 @@
 
         <!-- Event 2: ACM-W Launch -->
         <div class="timeline-item">
-          <div class="timeline-date">September 22, 2025</div>
+          <div class="timeline-date">September 23, 2025</div>
           <div class="timeline-content">
             <h3 class="event-title">ACM-W Sub-Chapter Launch</h3>
             <p class="event-description">Official inauguration of the ACM Women sub-chapter with the first cohort of 40+ student members, faculty mentors, and an inaugural networking session.</p>
@@ -208,7 +221,7 @@
               </button>
             </div>
             <div class="event-stats">
-              <div class="stat-item">40+ Student Members</div>
+              <div class="stat-item">200 attendees · 40+ student members</div>
               <div class="stat-item">Faculty Mentors</div>
               <div class="stat-item">Networking Session</div>
             </div>
@@ -305,7 +318,7 @@
         class="modal"
         id="galleryModal"
         role="dialog"
-        aria-modal="true"
+        aria-modal="false"
         aria-hidden="true"
         aria-label="Enlarged gallery image"
       >
@@ -318,7 +331,7 @@
         >
           &times;
         </button>
-        <div class="modal-content" onclick="event.stopPropagation()">
+        <div class="modal-content">
           <img id="modalImg" src="" alt="Gallery image enlarged" />
         </div>
       </div>
@@ -368,6 +381,12 @@
               <a class="nav-link" href="https://nmimsindore.acm.org/" target="_blank" rel="noopener noreferrer" data-testid="link-official-website">
                 Official website
               </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://www.acm.org/" target="_blank" rel="noopener noreferrer">ACM Global</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="https://india.acm.org/" target="_blank" rel="noopener noreferrer">ACM India</a>
             </li>
           </ul>
           <p>© ACM NMIMS Indore. All rights reserved.</p>

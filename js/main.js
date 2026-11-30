@@ -91,15 +91,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const galleryModal = document.getElementById('galleryModal');
   const modalImg = document.getElementById('modalImg');
   const closeModalBtn = document.getElementById('closeModalBtn');
+  let lastGalleryTrigger = null;
 
-  function openGalleryModal(src, alt) {
+  function openGalleryModal(src, alt, trigger) {
     if (!galleryModal || !modalImg) return;
+    lastGalleryTrigger = trigger || null;
     modalImg.src = src;
     modalImg.alt = alt || 'Enlarged gallery photo';
     galleryModal.classList.add('open');
     galleryModal.setAttribute('aria-modal', 'true');
     galleryModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    if (closeModalBtn) closeModalBtn.focus();
   }
 
   function closeGalleryModal() {
@@ -109,13 +112,15 @@ document.addEventListener('DOMContentLoaded', () => {
     galleryModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     if (modalImg) modalImg.src = '';
+    if (lastGalleryTrigger) lastGalleryTrigger.focus();
+    lastGalleryTrigger = null;
   }
 
   document.querySelectorAll('.photo-item').forEach((item) => {
     item.addEventListener('click', () => {
       const img = item.querySelector('img');
       if (img) {
-        openGalleryModal(img.src, img.alt);
+        openGalleryModal(img.currentSrc || img.src, img.alt, item);
       }
     });
   });
@@ -128,6 +133,13 @@ document.addEventListener('DOMContentLoaded', () => {
     galleryModal.addEventListener('click', (e) => {
       if (e.target === galleryModal) {
         closeGalleryModal();
+      }
+    });
+
+    galleryModal.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab' && closeModalBtn) {
+        e.preventDefault();
+        closeModalBtn.focus();
       }
     });
   }

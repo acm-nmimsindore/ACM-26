@@ -2,19 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>404 Not Found – ACM NMIMS Indore</title>
     <meta name="description" content="The page you are looking for does not exist or has moved." />
     <meta name="robots" content="noindex, follow" />
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="alternate icon" type="image/x-icon" href="assets/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/site-enhancements.css">
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <!-- Navigation -->
-    <nav class="navbar" id="mainNavbar">
+    <nav class="navbar" id="mainNavbar" aria-label="Primary">
       <div class="container">
         <a class="navbar-brand" href="index.html" data-testid="link-brand">
           <img class="brand-logo" src="assets/acm-chapter-logo.png" alt="ACM NMIMS Indore Student Chapter logo" />
@@ -25,6 +29,7 @@
           type="button"
           aria-label="Toggle navigation"
           aria-expanded="false"
+          aria-controls="navbarNav"
           id="navbarToggle"
           data-testid="button-toggle-navigation"
         >
@@ -66,7 +71,7 @@
     </nav>
 
     <!-- Main Content -->
-    <main>
+    <main id="main-content">
       <section class="content-section" style="min-height: 70vh; padding-top: 10rem;">
         <div class="container text-center">
           <div class="section-label">404 / Page</div>
