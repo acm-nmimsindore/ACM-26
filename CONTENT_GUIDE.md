@@ -10,7 +10,7 @@ For each event or member achievement, record the title, date, host, venue or for
 
 Confirm attendance, membership, prize, and other numeric claims against an event record before adding them. Use photos only with permission and write image descriptions that explain what is shown.
 
-The event archive is currently in `events.html`. The finalized 2026 chapter report supplies the 2025–26 activity dates and attendance figures used in the archive. When the chapter supplies its events JSON, use that as the event source of truth and update the archive from it.
+The event archive is currently in `events.html`. The finalized 2025 and 2026 chapter reports supply the 2024–25 and 2025–26 activity dates and attendance figures used in the archive. When the chapter supplies its events JSON, use that as the event source of truth and update the archive from it.
 
 The report's Section 3 labels July–September 2026 activities as upcoming even though those dates have passed. Its Recruitment Drive description says it was done, so it is listed as completed. Confirm the completion and outcomes of Campus Connect and Cyber Forge before adding them to the public archive.
 
