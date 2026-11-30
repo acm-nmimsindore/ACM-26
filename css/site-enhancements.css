@@ -204,6 +204,16 @@
   margin: 4rem auto 0;
 }
 
+.team-member-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  object-position: center;
+  background-color: var(--surface-muted);
+}
+
 .contact-placeholder {
   color: var(--text-muted);
   border-bottom: 1px dashed currentColor;
