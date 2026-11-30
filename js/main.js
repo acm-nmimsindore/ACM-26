@@ -4,6 +4,39 @@
 // ============================================================
 
 document.addEventListener('DOMContentLoaded', () => {
+  // 0. Progressive entrance motion (content stays visible without JS)
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealTargets = Array.from(document.querySelectorAll([
+    '.hero-content > *',
+    '.gallery-header > *',
+    '.section-label',
+    '.section-title',
+    '.section-intro',
+    '.feature-card',
+    '.impact-metric',
+    '.archive-jump-links',
+    '.gallery-wall .photo-item',
+    '.timeline-item',
+  ].join(',')));
+
+  if (!reduceMotion && 'IntersectionObserver' in window && revealTargets.length) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+
+    document.documentElement.classList.add('motion-ready');
+    revealTargets.forEach((target, index) => {
+      target.classList.add('motion-reveal');
+      target.style.setProperty('--motion-delay', `${(index % 4) * 55}ms`);
+      revealObserver.observe(target);
+    });
+  }
+
   // 1. Header scroll tracking
   const navbar = document.getElementById('mainNavbar');
   function handleScroll() {
