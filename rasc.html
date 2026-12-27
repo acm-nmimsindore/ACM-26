@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RASc Publication — ACM NMIMS Indore</title>
+    <meta name="description" content="RASc — Research and Student Community digital publication of ACM NMIMS Indore." />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/editorial.css" />
+  </head>
+  <body data-page="rasc">
+    <header id="site-header"></header>
+
+    <main>
+      <section class="surface-white editorial-grid-bg-light ed-section-lg">
+        <div class="ed-container">
+          <div class="grid-12" style="align-items:end;">
+            <div class="span-8" style="display:flex;flex-direction:column;gap:1.25rem;">
+              <span class="eyebrow-pill" style="width:fit-content;">04 / Digital Publication · Research &amp; Student Community</span>
+              <h1 class="display-hero" style="margin:0;color:#09090b;">
+                RASc<span style="color:#d91e2a;">.</span>
+                <span class="font-serif-editorial" style="display:block;font-style:italic;font-weight:400;text-transform:lowercase;font-size:clamp(2.2rem,5vw,3.6rem);color:#52525b;margin-top:0.4rem;">the student computing journal</span>
+              </h1>
+              <p style="font-size:1.05rem;color:#27272a;max-width:42rem;margin:0;font-weight:500;">
+                The Research and Student Community (RASc) digital magazine of ACM NMIMS Indore — built as a curated home for student technical writing, research notes, creative essays, and event chronicles.
+              </p>
+            </div>
+            <div class="span-4" style="border-left:2px solid #d91e2a;background:#f7f7f8;padding:1.5rem;">
+              <div class="eyebrow-red">Editorial Status</div>
+              <div class="font-display" style="font-weight:700;text-transform:uppercase;font-size:1.55rem;color:#09090b;margin:0.4rem 0;">Inaugural Issue Open for Submissions</div>
+              <p style="font-size:0.8rem;color:#52525b;margin:0;">
+                Curated student technical articles, research notes, creative essays, and event dispatches — open for chapter submissions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="surface-charcoal" style="position:sticky;top:68px;z-index:30;padding-block:1rem;">
+        <div class="ed-container" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+          <div id="rascTabs" style="display:flex;flex-wrap:wrap;gap:0.5rem;"></div>
+          <input type="search" id="rascSearch" placeholder="Search RASc articles..." aria-label="Search RASc articles" style="background:#070708;border:1px solid rgba(255,255,255,0.18);color:#ffffff;padding:0.55rem 0.9rem;font-size:0.875rem;min-width:240px;" />
+        </div>
+      </section>
+
+      <section class="surface-offwhite ed-section-lg" style="border-bottom:none;">
+        <div class="ed-container" style="display:flex;flex-direction:column;gap:3.5rem;">
+          <div class="grid-4" id="rascDeskGrid"></div>
+          <div id="rascCallout" style="background:#ffffff;border:2px solid #09090b;padding:2.5rem;"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+    <script src="js/data.js"></script>
+    <script src="js/editorial.js"></script>
+    <script>
+      (function () {
+        var DATA = window.ACM_DATA;
+        if (!DATA) return;
+
+        var selected = 'All';
+        var tabsHost = document.getElementById('rascTabs');
+        var gridHost = document.getElementById('rascDeskGrid');
+        var calloutHost = document.getElementById('rascCallout');
+
+        function render() {
+          var cats = ['All'].concat(DATA.rascCategories.map(function (c) { return c.id; }));
+          tabsHost.innerHTML = cats.map(function (c) {
+            var active = c === selected;
+            return '<button type="button" data-rasc-cat="' + c + '" class="font-mono-tech" style="font-size:11px;text-transform:uppercase;letter-spacing:0.13em;padding:0.5rem 0.9rem;border:1px solid ' + (active ? '#d91e2a' : 'rgba(255,255,255,0.16)') + ';background:' + (active ? '#d91e2a' : '#070708') + ';color:' + (active ? '#ffffff' : '#a1a1aa') + ';cursor:pointer;">' + c + '</button>';
+          }).join('');
+
+          gridHost.innerHTML = DATA.rascCategories.map(function (c) {
+            var active = c.id === selected;
+            return '<button type="button" data-rasc-cat="' + c.id + '" style="text-align:left;padding:1.5rem;border:1px solid ' + (active ? '#070708' : 'rgba(9,9,11,0.14)') + ';background:' + (active ? '#070708' : '#ffffff') + ';color:' + (active ? '#ffffff' : '#09090b') + ';cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;"><div><div class="eyebrow-red" style="font-size:11px;">' + c.index + ' / DESK</div><h2 class="font-display" style="font-weight:700;font-size:1.5rem;margin:0.4rem 0 0;">' + c.id + '</h2><div class="font-mono-tech" style="font-size:10px;text-transform:uppercase;color:' + (active ? '#a1a1aa' : '#52525b') + ';margin-top:0.2rem;">' + c.tagline + '</div></div><p style="font-size:0.8rem;color:' + (active ? '#d4d4d8' : '#3f3f46') + ';margin:0;">' + c.description + '</p></button>';
+          }).join('');
+
+          var activeMeta = DATA.rascCategories.find(function (c) { return c.id === selected; });
+          calloutHost.innerHTML =
+            '<div class="grid-12" style="align-items:center;">' +
+            '  <div class="span-8" style="display:flex;flex-direction:column;gap:0.85rem;">' +
+            '    <div class="eyebrow-red">' + (activeMeta ? activeMeta.id : 'Editorial Call') + ' · Inaugural Volume</div>' +
+            '    <h2 class="font-display" style="font-weight:700;font-size:2.25rem;margin:0;color:#09090b;">Write for RASc NMIMS Indore.</h2>' +
+            '    <p style="font-size:0.95rem;color:#3f3f46;margin:0;max-width:40rem;">' + (activeMeta ? activeMeta.description : 'RASc publishes student technical articles, research notes, creative perspectives, and event chronicles from NMIMS Indore.') + ' Submit your pitch or draft to be featured in the inaugural issue.</p>' +
+            '  </div>' +
+            '  <div class="span-4" style="display:flex;flex-direction:column;gap:0.75rem;">' +
+            '    <a href="contact.html" class="btn-primary-red">Submit a Pitch or Article</a>' +
+            '    <a href="events.html" class="btn-dark-solid" style="background:transparent;color:#09090b;">Browse Event Chronicles Source &rarr;</a>' +
+            '  </div>' +
+            '</div>';
+
+          document.querySelectorAll('[data-rasc-cat]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              selected = btn.getAttribute('data-rasc-cat');
+              render();
+            });
+          });
+        }
+        render();
+      })();
+    </script>
+  </body>
+</html>
